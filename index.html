@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME TO THE MATRIX - Onboarding Kelas X RPL</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- tsParticles CDN (Animasi Latar Belakang) -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@2/tsparticles.engine.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-basic@2/tsparticles.basic.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0F172A',
+                        cardBg: '#1E293B',
+                        cyanGlow: '#06B6D4',
+                        emeraldGlow: '#10B981',
+                        accentViolet: '#8B5CF6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        #tsparticles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Animasi Tipografi Neon LED */
+        @keyframes neon-pulse {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #06B6D4, 0 0 40px #06B6D4, 0 0 80px #06B6D4;
+                color: #ffffff;
+            }
+            to {
+                text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 10px #06B6D4, 0 0 20px #06B6D4, 0 0 40px #06B6D4;
+                color: #ccfbf1;
+            }
+        }
+        .neon-text {
+            font-family: 'Fira Code', monospace;
+            font-weight: 800;
+            animation: neon-pulse 1.5s infinite alternate;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none">
+
+    <!-- WATERMARK COPYRIGHT -->
+    <div class="fixed inset-0 z-[9999] pointer-events-none flex items-center justify-center overflow-hidden">
+        <h1 class="text-white opacity-30 font-bold text-2xl md:text-3xl transform -rotate-45 whitespace-nowrap select-none font-mono tracking-widest drop-shadow-lg">
+            Copyright ~MAyx 2026
+        </h1>
+    </div>
+
+    <!-- Elemen Audio untuk Backsound -->
+<audio id="bg-music" autoplay loop>
+    <source src="nama_file_musik.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung pemutaran audio.
+</audio>
+
+<!-- Kontainer Animasi Partikel CDN -->
+<div id="tsparticles"></div>
+
+<div id="app" class="flex flex-col min-h-screen content-layer">
+
+    <!-- TOP NAVBAR -->
+    <header class="border-b border-slate-800/80 px-6 py-4 flex justify-between items-center bg-slate-900/70 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="w-3 h-3 rounded-full bg-cyanGlow animate-pulse"></div>
+            <span class="font-mono font-bold text-lg tracking-wider text-cyanGlow">RPL_MATRIX::v1.5</span>
+            <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded font-mono">Kelas X RPL</span>
+        </div>
+        
+        <div class="flex flex-wrap items-center space-x-4">
+            <button @click="toggleSpeakerNotes" class="px-3 py-1.5 text-xs font-mono rounded bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-headset"></i> {{ showSpeakerNotes ? 'Tutup Panduan Guru' : 'Panduan Fasilitator' }}
+            </button>
+            <button @click="togglePromptModal" class="px-3 py-1.5 text-xs font-mono rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Visual AI
+            </button>
+            <span class="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1 rounded border border-slate-700">Slide {{ currentSlide + 1 }} / {{ slides.length }}</span>
+        </div>
+    </header>
+
+    <!-- MAIN SLIDE CONTENT AREA -->
+    <main class="flex-grow container mx-auto px-4 py-8 flex flex-col justify-center max-w-6xl">
+        
+        <div class="transition-all duration-300 ease-in-out">
+            
+            <!-- SLIDE HEADER -->
+            <div class="mb-6 border-b border-slate-800/80 pb-4 bg-slate-900/40 p-4 rounded-xl backdrop-blur-sm">
+                <div class="flex items-center space-x-2 text-cyanGlow font-mono text-sm mb-1">
+                    <span>// SLIDE 0{{ currentSlide + 1 }}</span>
+                    <span>•</span>
+                    <span class="uppercase tracking-widest text-xs text-emeraldGlow">{{ slides[currentSlide].category }}</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight flex items-center gap-3">
+                    {{ slides[currentSlide].title }}
+                </h1>
+                <p class="text-slate-400 mt-1 text-sm md:text-base">{{ slides[currentSlide].subtitle }}</p>
+                
+                <div v-if="slides[currentSlide].realRef" class="mt-3 p-2 bg-slate-800/60 rounded border border-slate-700 inline-flex items-center gap-2 text-[10px] text-slate-300 font-mono">
+                    <i class="fa-solid fa-book-bookmark text-amber-400"></i>
+                    <span><strong>Referensi Nyata:</strong> {{ slides[currentSlide].realRef }}</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 1: WELCOME TO THE MATRIX -->
+            <div v-if="currentSlide === 0" class="space-y-6">
+                
+                <!-- BOKS LOGO (Kelas, Kreator & Jurusan) -->
+                <div class="flex flex-col md:flex-row items-center justify-around gap-6 bg-slate-900/60 p-6 rounded-2xl border border-slate-700/50 backdrop-blur-md shadow-lg">
+                    <!-- Image 1: Logo Kelas -->
+                    <div class="text-center group">
+                        <img src="logo kelas.jpeg" alt="Logo Kelas X RPL 26/27" class="w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-purple-500 shadow-[0_0_20px_rgba(168,85,247,0.5)] object-cover mx-auto transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                        <p class="mt-3 text-[11px] font-mono text-purple-400 font-bold tracking-widest uppercase">X RPL 26/27</p>
+                    </div>
+
+                    <!-- Logo 3: Neon Typography -->
+                    <div class="text-center flex flex-col items-center justify-center px-4 py-4 md:py-0">
+                        <div class="neon-text text-xl md:text-3xl">Created by ~MAyx</div>
+                    </div>
+
+                    <!-- Image 2: Logo Jurusan -->
+                    <div class="text-center group">
+                        <img src="rpl 3d.png" alt="Logo Jurusan RPL" class="w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-cyan-500 shadow-[0_0_20px_rgba(6,182,212,0.5)] object-cover mx-auto transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+                        <p class="mt-3 text-[11px] font-mono text-cyan-400 font-bold tracking-widest uppercase">Software Eng.</p>
+                    </div>
+                </div>
+
+                <!-- Konten Utama Welcome Slide -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-800/80 border border-cyan-500/30 backdrop-blur-md transition hover:scale-105 cursor-default">
+                            <div class="text-cyanGlow font-mono text-sm font-semibold mb-1"><i class="fa-solid fa-eye"></i> Perubahan Paradigma</div>
+                            <p class="text-slate-300 text-sm">Berpindah dari sekadar <strong>Konsumen Pasif</strong> menjadi <strong>Pencipta Solusi Digital</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-800/80 border border-emerald-500/30 backdrop-blur-md transition hover:scale-105 cursor-default">
+                            <div class="text-emeraldGlow font-mono text-sm font-semibold mb-1"><i class="fa-solid fa-terminal"></i> Definisi Matrix RPL</div>
+                            <p class="text-slate-300 text-sm">Apa itu 'Matrix' RPL? Kode, Logika, dan Algoritma yang menggerakkan dunia modern.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-800/80 border border-purple-500/30 backdrop-blur-md transition hover:scale-105 cursor-default">
+                            <div class="text-purple-400 font-mono text-sm font-semibold mb-1"><i class="fa-solid fa-capsules"></i> Tantangan Red Pill</div>
+                            <p class="text-slate-300 text-sm">Tantangan Kelas X: Menemukan 'Red Pill' untuk memahami cara kerja sistem di balik aplikasi favoritmu.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 border border-cyan-500/50 rounded-2xl p-6 font-mono text-xs text-cyan-300 shadow-[0_0_30px_rgba(6,182,212,0.15)] relative overflow-hidden group">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4 text-slate-500">
+                            <span>system_status.sh</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                            </div>
+                        </div>
+                        <p class="text-emerald-400">$ init_onboarding --target="Kelas X RPL"</p>
+                        <p class="text-slate-400 mt-2">[INFO] Loading Paradigm Shift Module...</p>
+                        <p class="text-cyan-400 mt-1">> Status: Consumer Mode [DISABLED]</p>
+                        <p class="text-cyan-400 text-glow-cyan font-bold text-sm mt-1">> Status: Software Engineer Mode [ACTIVE]</p>
+                        <div class="mt-4 p-3 bg-slate-950/80 rounded border border-slate-800">
+                            <p class="text-slate-400">// Pola Pikir (Mindset Shift):</p>
+                            <p class="text-yellow-400 mt-1">Bangun suasana bahwa 'Error' bukan kegagalan, melainkan petunjuk logis yang menyenangkan untuk dipecahkan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: VIDEO EVOLUSI SE -->
+            <div v-if="currentSlide === 1" class="flex flex-col space-y-4 items-center justify-center bg-slate-900/60 p-6 rounded-xl border border-slate-800 backdrop-blur-md">
+                <div class="w-full max-w-4xl aspect-video rounded-xl overflow-hidden shadow-[0_0_20px_rgba(6,182,212,0.2)] border border-slate-700 relative">
+                    <!-- YouTube Embed (Video perkembangan bahasa pemrograman dan software) -->
+                    <iframe class="w-full h-full absolute top-0 left-0" 
+                        src="full.mp4" 
+                        title="Evolusi Pemrograman" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="w-full max-w-4xl p-4 bg-slate-950/80 border border-cyan-900/50 rounded-lg text-sm text-slate-300">
+                    <strong class="text-cyan-400"><i class="fa-solid fa-circle-info"></i> Intermezzo Visual:</strong> Amati bagaimana penulisan kode berevolusi dari *punch card* fisik, Assembly, hingga munculnya bahasa tingkat tinggi seperti Python dan JavaScript, serta bagaimana peran seorang pencipta teknologi berubah seiring waktu. (Catatan: Video ini sebagai media pengantar inspirasional).
+                </div>
+            </div>
+
+            <!-- SLIDE 3: THE ARCHITECTURE -->
+            <div v-if="currentSlide === 2" class="space-y-6">
+                <!-- Interactive 3-Tier Architecture Toggle -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div @click="activeTier = 'frontend'" :class="activeTier === 'frontend' ? 'border-cyanGlow glow-cyan bg-slate-800' : 'border-slate-800 bg-slate-900/70'" class="p-5 rounded-xl border cursor-pointer transition backdrop-blur-md">
+                        <div class="text-cyanGlow text-xl mb-2"><i class="fa-solid fa-desktop"></i> FRONTEND</div>
+                        <h3 class="font-bold text-white mb-1">Tampilan (UI)</h3>
+                        <p class="text-xs text-slate-400">Analogi Restoran: Ruang makan dan menu yang cantik yang dilihat oleh pelanggan.</p>
+                    </div>
+                    <div @click="activeTier = 'backend'" :class="activeTier === 'backend' ? 'border-emeraldGlow glow-emerald bg-slate-800' : 'border-slate-800 bg-slate-900/70'" class="p-5 rounded-xl border cursor-pointer transition backdrop-blur-md">
+                        <div class="text-emeraldGlow text-xl mb-2"><i class="fa-solid fa-server"></i> BACKEND</div>
+                        <h3 class="font-bold text-white mb-1">Logika & API</h3>
+                        <p class="text-xs text-slate-400">Analogi Restoran: Dapur tempat koki mengolah bahan makanan dengan resep.</p>
+                    </div>
+                    <div @click="activeTier = 'database'" :class="activeTier === 'database' ? 'border-purple-500 bg-slate-800 shadow-[0_0_20px_rgba(168,85,247,0.3)]' : 'border-slate-800 bg-slate-900/70'" class="p-5 rounded-xl border cursor-pointer transition backdrop-blur-md">
+                        <div class="text-purple-400 text-xl mb-2"><i class="fa-solid fa-database"></i> DATABASE</div>
+                        <h3 class="font-bold text-white mb-1">Penyimpanan Data</h3>
+                        <p class="text-xs text-slate-400">Analogi Restoran: Kulkas besar penyimpan seluruh stok bahan baku.</p>
+                    </div>
+                </div>
+
+                <!-- SDLC Workflow Interactive Bar -->
+                <div class="bg-slate-900/80 p-5 rounded-xl border border-slate-800 backdrop-blur-md">
+                    <h4 class="text-xs font-mono text-slate-400 uppercase tracking-widest mb-3">Alur Kerja Software Engineering</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-center text-xs font-mono">
+                        <div class="p-2 rounded bg-slate-800 border border-slate-700 text-cyan-300">1. Problem Analysis</div>
+                        <div class="p-2 rounded bg-slate-800 border border-slate-700 text-cyan-300">2. Design</div>
+                        <div class="p-2 rounded bg-slate-800 border border-slate-700 text-cyan-300">3. Coding</div>
+                        <div class="p-2 rounded bg-slate-800 border border-slate-700 text-cyan-300">4. Testing</div>
+                        <div class="p-2 rounded bg-slate-800 border border-slate-700 text-cyan-300">5. Deployment</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: LOGIC & ALGORITHMS -->
+            <div v-if="currentSlide === 3" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 4 Pillars CT -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-mono text-cyanGlow uppercase font-bold">Elemen Logika Komputasional:</h3>
+                    <div class="p-3 bg-slate-800/80 rounded-lg border border-slate-700 backdrop-blur-md hover:border-cyan-500/50 transition">
+                        <strong class="text-white text-sm">Algoritma:</strong>
+                        <p class="text-xs text-slate-400">Urutan langkah logis dan sistematis untuk menyelesaikan masalah.</p>
+                    </div>
+                    <div class="p-3 bg-slate-800/80 rounded-lg border border-slate-700 backdrop-blur-md hover:border-cyan-500/50 transition">
+                        <strong class="text-white text-sm">Computational Thinking:</strong>
+                        <p class="text-xs text-slate-400">Terdiri dari Decomposisi, Pattern Recognition, Abstraction, Algorithm Design.</p>
+                    </div>
+                    <div class="p-3 bg-slate-800/80 rounded-lg border border-slate-700 backdrop-blur-md hover:border-cyan-500/50 transition">
+                        <strong class="text-white text-sm">Visualisasi Solusi:</strong>
+                        <p class="text-xs text-slate-400">Penggunaan Pseudo-code & Flowchart untuk memvisualisasikan solusi sebelum mengetik kode.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Logic Checker -->
+                <div class="bg-slate-900/90 p-5 rounded-xl border border-emerald-500/30 flex flex-col justify-between backdrop-blur-md">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-mono text-emerald-400"><i class="fa-solid fa-gear"></i> Interactive Logic Simulator</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mb-4">Komputer akan melakukan tepat apa yang kalian perintahkan, bukan apa yang kalian maksudkan.</p>
+                        
+                        <div class="bg-slate-950 p-3 rounded font-mono text-xs text-slate-300 space-y-2 border border-slate-800">
+                            <p class="text-slate-500">// Latihan Mental (Unplugged Activity)</p>
+                            <p class="text-slate-400">Instruksikan siswa membuat 'algoritma menyeduh kopi' atau 'membuat mi instan' secara sangat terperinci tanpa menyisakan celah asumsi.</p>
+                            <div class="mt-2 pt-2 border-t border-slate-800/50 flex flex-col gap-2">
+                                <div class="flex items-center justify-between">
+                                    <span>1. Masukkan kopi ke gelas</span>
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span>2. Tuangkan air</span>
+                                    <span class="text-red-400 text-[10px] font-sans">[BUG: Air dingin/panas?]</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: THE DATA ENGINE -->
+            <div v-if="currentSlide === 4" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-800/80 p-5 rounded-xl border border-cyan-500/30 backdrop-blur-md hover:scale-[1.02] transition">
+                        <div class="text-cyanGlow font-bold flex items-center gap-2 mb-2 text-lg">
+                            <i class="fa-solid fa-table"></i> Relational Database (SQL)
+                        </div>
+                        <p class="text-xs text-slate-300 mb-4">Tabel, Primary Key, Foreign Key, Relasi Data.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] bg-slate-900 border border-cyan-500/50 text-cyan-300 px-3 py-1 rounded-full font-mono">MySQL</span>
+                            <span class="text-[10px] bg-slate-900 border border-cyan-500/50 text-cyan-300 px-3 py-1 rounded-full font-mono">PostgreSQL</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-5 rounded-xl border border-emerald-500/30 backdrop-blur-md hover:scale-[1.02] transition">
+                        <div class="text-emeraldGlow font-bold flex items-center gap-2 mb-2 text-lg">
+                            <i class="fa-solid fa-file-code"></i> Non-Relational (NoSQL)
+                        </div>
+                        <p class="text-xs text-slate-300 mb-4">Document store, Key-Value.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] bg-slate-900 border border-emerald-500/50 text-emerald-300 px-3 py-1 rounded-full font-mono">MongoDB</span>
+                            <span class="text-[10px] bg-slate-900 border border-emerald-500/50 text-emerald-300 px-3 py-1 rounded-full font-mono">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive CRUD Box -->
+                <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 backdrop-blur-md">
+                    <h4 class="text-xs font-mono text-slate-400 uppercase mb-3">Operasi Dasar:</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div class="bg-slate-950 p-3 rounded border border-cyan-500/30 text-center hover:bg-cyan-900/20 transition cursor-pointer">
+                            <span class="text-cyan-400 font-mono font-bold block text-sm">C - CREATE</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded border border-emerald-500/30 text-center hover:bg-emerald-900/20 transition cursor-pointer">
+                            <span class="text-emerald-400 font-mono font-bold block text-sm">R - READ</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded border border-yellow-500/30 text-center hover:bg-yellow-900/20 transition cursor-pointer">
+                            <span class="text-yellow-400 font-mono font-bold block text-sm">U - UPDATE</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded border border-red-500/30 text-center hover:bg-red-900/20 transition cursor-pointer">
+                            <span class="text-red-400 font-mono font-bold block text-sm">D - DELETE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: OOP & UI/UX -->
+            <div v-if="currentSlide === 5" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- OOP Pillars -->
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-3 backdrop-blur-md">
+                    <h3 class="text-sm font-bold text-cyanGlow font-mono flex items-center gap-2">
+                        <i class="fa-solid fa-cubes"></i> Object-Oriented Programming
+                    </h3>
+                    <p class="text-xs text-slate-300">OOP Concepts: Class, Object, Encapsulation, Inheritance, Polymorphism.</p>
+                    <div class="p-3 bg-slate-900 rounded border border-slate-700 text-xs text-slate-400 italic">
+                        Analogi OOP: Bagaimana 'Mobil' adalah Class, sedangkan 'Avanza' atau 'Tesla' adalah Object.
+                    </div>
+                </div>
+
+                <!-- UI vs UX Interactive -->
+                <div class="bg-slate-900/80 p-5 rounded-xl border border-purple-500/30 space-y-3 flex flex-col justify-between backdrop-blur-md">
+                    <div>
+                        <h3 class="text-sm font-bold text-purple-400 font-mono flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib"></i> UI vs UX Design
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-2">
+                            <strong>User Interface:</strong> Keindahan Visual.<br>
+                            <strong>User Experience:</strong> Kemudahan Penggunaan.
+                        </p>
+                    </div>
+                    <div class="p-3 bg-purple-950/40 border border-purple-800/50 rounded text-xs text-purple-200">
+                        <i class="fa-solid fa-heart text-pink-400"></i> <strong>Human-Centered Design:</strong> Membuat perangkat lunak yang intuitif dan nyaman digunakan.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: FULLSTACK & MOBILE ERA -->
+            <div v-if="currentSlide === 6" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-3 backdrop-blur-md hover:border-cyan-500 transition">
+                    <div class="text-cyanGlow text-xl font-bold"><i class="fa-solid fa-globe"></i> Web Development</div>
+                    <p class="text-xs text-slate-300">Responsive Web Design, Single Page Application.</p>
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                        <span class="text-[10px] font-mono text-slate-900 bg-cyan-400 px-2 py-0.5 rounded font-bold">React</span>
+                        <span class="text-[10px] font-mono text-slate-900 bg-cyan-400 px-2 py-0.5 rounded font-bold">Vue</span>
+                        <span class="text-[10px] font-mono text-slate-900 bg-cyan-400 px-2 py-0.5 rounded font-bold">Laravel</span>
+                    </div>
+                </div>
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-3 backdrop-blur-md hover:border-emerald-500 transition">
+                    <div class="text-emeraldGlow text-xl font-bold"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Dev</div>
+                    <p class="text-xs text-slate-300">Cross-platform apps.</p>
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                        <span class="text-[10px] font-mono text-slate-900 bg-emerald-400 px-2 py-0.5 rounded font-bold">Flutter</span>
+                        <span class="text-[10px] font-mono text-slate-900 bg-emerald-400 px-2 py-0.5 rounded font-bold">React Native</span>
+                    </div>
+                </div>
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-3 backdrop-blur-md hover:border-purple-500 transition">
+                    <div class="text-purple-400 text-xl font-bold"><i class="fa-solid fa-cloud"></i> DevOps & Cloud</div>
+                    <p class="text-xs text-slate-300">Menyebarkan aplikasi ke seluruh dunia.</p>
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                        <span class="text-[10px] font-mono text-white bg-purple-600 px-2 py-0.5 rounded font-bold">Git/GitHub</span>
+                        <span class="text-[10px] font-mono text-white bg-purple-600 px-2 py-0.5 rounded font-bold">Docker</span>
+                        <span class="text-[10px] font-mono text-white bg-purple-600 px-2 py-0.5 rounded font-bold">AWS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: DEVELOPER MINDSET -->
+            <div v-if="currentSlide === 7" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-xl bg-slate-800/90 border border-slate-700 space-y-3 backdrop-blur-md shadow-lg">
+                        <div class="text-cyanGlow text-3xl"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="font-bold text-white text-lg">Growth Mindset</h3>
+                        <p class="text-sm text-slate-400">Error dan Bug adalah teman belajar terbaik, bukan kegagalan.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-slate-800/90 border border-slate-700 space-y-3 backdrop-blur-md shadow-lg">
+                        <div class="text-emeraldGlow text-3xl"><i class="fa-solid fa-arrows-rotate"></i></div>
+                        <h3 class="font-bold text-white text-lg">Life-long Learner</h3>
+                        <p class="text-sm text-slate-400">Teknologi terus berkembang, kemampuan beradaptasi adalah kunci utama.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-slate-800/90 border border-slate-700 space-y-3 backdrop-blur-md shadow-lg">
+                        <div class="text-purple-400 text-3xl"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 class="font-bold text-white text-lg">Etika Profesi</h3>
+                        <p class="text-sm text-slate-400">Etika Profesi & Cyber Security: 'With great power comes great responsibility'.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: ROADMAP KURIKULUM & IT CAREER PATH NAVIGATOR -->
+            <div v-if="currentSlide === 8" class="space-y-6">
+                <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 backdrop-blur-md">
+                    <h3 class="text-sm font-mono text-cyanGlow mb-3 uppercase"><i class="fa-solid fa-route"></i> Roadmap Kurikulum 3 Tahun RPL</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-950 p-4 rounded border border-cyan-900/50 hover:border-cyan-500 transition">
+                            <span class="text-xs font-mono text-cyanGlow font-bold block mb-1">Kelas X (Basic)</span>
+                            <p class="text-xs text-slate-300 mb-2">Dasar Pemrograman, Algoritma, HTML/CSS/JS, Basis Data Dasar, Git.</p>
+                            <span class="text-[10px] text-slate-500 font-mono block mt-2 border-t border-slate-800 pt-2">
+                                <i class="fa-solid fa-bullseye text-cyan-500"></i> Target Output: Aplikasi CLI, Website Portofolio Statis, Perancangan Database Relasional
+                            </span>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded border border-emerald-900/50 hover:border-emerald-500 transition">
+                            <span class="text-xs font-mono text-emeraldGlow font-bold block mb-1">Kelas XI (Intermediate)</span>
+                            <p class="text-xs text-slate-300 mb-2">PBO (OOP), Web Framework, Mobile App Dev, RESTful API.</p>
+                            <span class="text-[10px] text-slate-500 font-mono block mt-2 border-t border-slate-800 pt-2">
+                                <i class="fa-solid fa-bullseye text-emerald-500"></i> Target Output: Aplikasi Web Fullstack, Mobile App Cross-Platform, Web API Services
+                            </span>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded border border-purple-900/50 hover:border-purple-500 transition">
+                            <span class="text-xs font-mono text-purple-400 font-bold block mb-1">Kelas XII (Advanced)</span>
+                            <p class="text-xs text-slate-300 mb-2">Software Architecture, Cloud & DevOps, PBL, Cyber Security.</p>
+                            <span class="text-[10px] text-slate-500 font-mono block mt-2 border-t border-slate-800 pt-2">
+                                <i class="fa-solid fa-bullseye text-purple-500"></i> Target Output: Proyek Tugas Akhir Industri, Produk Software Siap Rilis, Sertifikasi Kompetensi
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-cyan-500/30 backdrop-blur-md">
+                    <h4 class="text-xs font-mono text-cyanGlow uppercase mb-3"><i class="fa-solid fa-compass"></i> Interaktif: "Bidang Apa yang Ingin Kalian Tempati?"</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button v-for="role in careerRoles" :key="role.id" @click="selectedRole = role"
+                                :class="selectedRole.id === role.id ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_10px_rgba(6,182,212,0.5)]' : 'bg-slate-900 text-slate-300 hover:bg-slate-700 border border-slate-700'"
+                                class="px-3 py-1.5 rounded text-xs transition">
+                            {{ role.name }}
+                        </button>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h5 class="text-sm font-bold text-white">{{ selectedRole.title }}</h5>
+                            <p class="text-xs text-slate-400 mt-1">{{ selectedRole.desc }}</p>
+                        </div>
+                        <div class="text-right whitespace-nowrap">
+                            <span class="text-[10px] uppercase font-mono text-slate-500 block">Fokus</span>
+                            <span class="text-xs font-bold text-emeraldGlow font-mono">{{ selectedRole.focus }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: ACTION PLAN -->
+            <div v-if="currentSlide === 9" class="space-y-6">
+                <div class="bg-slate-900/90 p-6 rounded-xl border border-emerald-500/30 space-y-4 backdrop-blur-md">
+                    <h3 class="text-lg font-bold text-emeraldGlow font-mono flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Rencana Aksi Kelas & Panduan Tindak Lanjut
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded bg-slate-950 border border-slate-800 space-y-2">
+                            <span class="text-xs font-mono text-cyanGlow font-bold">1. Setup Environment</span>
+                            <p class="text-xs text-slate-300">Instalasi VS Code, Git, Python 3.x, Node.js, dan browser developer tools.</p>
+                        </div>
+                        <div class="p-4 rounded bg-slate-950 border border-slate-800 space-y-2">
+                            <span class="text-xs font-mono text-emeraldGlow font-bold">2. Coding Circle</span>
+                            <p class="text-xs text-slate-300">Bagi kelas ke dalam kelompok kecil (3-4 siswa) sebagai peer-learning circle.</p>
+                        </div>
+                        <div class="p-4 rounded bg-slate-950 border border-slate-800 space-y-2">
+                            <span class="text-xs font-mono text-purple-400 font-bold">3. First Challenge</span>
+                            <p class="text-xs text-slate-300">Tugas pertama: Buat akun GitHub dan buat file README.md portofolio pertama.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: LEMBAR KERJA MURID (LKM) -->
+            <div v-if="currentSlide === 10" class="space-y-6">
+                <div class="bg-slate-800/95 p-6 rounded-xl border-2 border-amber-500/50 shadow-[0_0_20px_rgba(245,158,11,0.2)] backdrop-blur-xl">
+                    <h3 class="text-xl font-extrabold text-amber-400 font-sans flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-file-pen"></i> LEMBAR KERJA MURID (LKM)
+                    </h3>
+                    <p class="text-sm text-slate-300 mb-5 border-b border-slate-700 pb-3">Selesaikan tantangan di bawah ini sebagai langkah pertamamu menjadi kreator digital!</p>
+                    
+                    <div class="space-y-5">
+                        <!-- Task 1 -->
+                        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 hover:border-cyan-500 transition">
+                            <h4 class="text-sm font-bold text-cyan-400 mb-2">Tugas 1: Analisis Ekosistem Digital</h4>
+                            <p class="text-xs text-slate-400 mb-3">Dari aktivitas diskusi interaktif: Aplikasi apa yang paling sering kalian gunakan hari ini? Coba tebak dan tuliskan 3 fitur utama yang menurutmu memisahkan antara bagian Frontend, Backend, dan Database.</p>
+                            <textarea class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs text-slate-300 focus:outline-none focus:border-cyan-500 placeholder-slate-600" rows="3" placeholder="Tuliskan jawaban analisismu di sini..."></textarea>
+                        </div>
+
+                        <!-- Task 2 -->
+                        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 hover:border-emerald-500 transition">
+                            <h4 class="text-sm font-bold text-emerald-400 mb-2">Tugas 2: Algoritma Unplugged</h4>
+                            <p class="text-xs text-slate-400 mb-3">Tuliskan instruksi membuat mi instan secara sangat terperinci tanpa menyisakan celah asumsi (Computational Thinking - Algorithm Design).</p>
+                            <textarea class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs text-slate-300 focus:outline-none focus:border-emerald-500 placeholder-slate-600" rows="3" placeholder="1. Ambil panci... 2. ..."></textarea>
+                        </div>
+
+                        <!-- Task 3 -->
+                        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 flex items-start gap-3">
+                            <input type="checkbox" id="mindsetCheck" class="mt-1 w-4 h-4 accent-cyan-500 cursor-pointer">
+                            <div>
+                                <label for="mindsetCheck" class="text-sm font-bold text-white cursor-pointer">Pakta Integritas Growth Mindset</label>
+                                <p class="text-xs text-slate-400 mt-1">Saya berjanji bahwa "Error dan Bug adalah teman belajar terbaik, bukan kegagalan" serta akan melindungi ekosistem digital dengan etika yang baik.</p>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full py-3 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 rounded-lg text-sm font-bold text-white shadow-lg transition-all active:scale-95">
+                            SIMPAN LEMBAR KERJA
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- SPEAKER NOTES MODAL / DRAWER -->
+    <div v-if="showSpeakerNotes" class="fixed bottom-16 left-0 right-0 bg-slate-900/95 border-t border-cyan-500/50 backdrop-blur-xl p-6 z-40 max-h-64 overflow-y-auto shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+        <div class="max-w-6xl mx-auto space-y-3">
+            <div class="flex justify-between items-center text-xs font-mono text-cyan-400">
+                <span><i class="fa-solid fa-microphone"></i> SKRIP NARASI PEMBICARA (±1-2 MENIT)</span>
+                <button @click="showSpeakerNotes = false" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-slate-200 text-xs md:text-sm leading-relaxed font-sans border-l-2 border-cyan-500 pl-3">
+                {{ slides[currentSlide].speakerNotes }}
+            </p>
+            <div class="pt-2 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between text-xs text-slate-400 gap-2">
+                <span><strong class="text-emerald-400">Diskusi Interaktif:</strong> {{ slides[currentSlide].discussion }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI PROMPT GENERATOR MODAL -->
+    <div v-if="showPromptModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 max-w-2xl w-full space-y-4 shadow-2xl relative">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="text-sm font-mono text-emerald-400 font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI Image Generation Prompt
+                </h3>
+                <button @click="showPromptModal = false" class="text-slate-400 hover:text-white text-xl leading-none"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="bg-slate-950 p-4 rounded border border-slate-800 font-mono text-xs text-emerald-300 leading-relaxed selection:bg-emerald-900 selection:text-white">
+                {{ slides[currentSlide].aiPrompt }}
+            </div>
+            <p class="text-[11px] text-slate-400"><i class="fa-solid fa-circle-info text-slate-500"></i> Gunakan prompt di atas pada platform Midjourney / DALL-E untuk meregenerasi aset visual slide ini.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER NAVIGATION CONTROLS -->
+    <footer class="border-t border-slate-800 bg-slate-900/80 backdrop-blur-md px-6 py-4 flex flex-wrap gap-4 justify-between items-center relative z-50">
+        <button @click="prevSlide" :disabled="currentSlide === 0" class="px-4 py-2 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono disabled:opacity-30 disabled:cursor-not-allowed text-slate-200 transition">
+            <i class="fa-solid fa-chevron-left mr-1"></i> BACK
+        </button>
+
+        <!-- Slide Indicators -->
+        <div class="flex space-x-1.5 overflow-x-auto px-2 py-1">
+            <span v-for="(slide, idx) in slides" :key="idx" @click="currentSlide = idx"
+                  :class="currentSlide === idx ? 'w-8 bg-cyanGlow' : 'w-2 bg-slate-700 hover:bg-slate-400'"
+                  class="h-2 rounded-full cursor-pointer transition-all duration-300"></span>
+        </div>
+
+        <button @click="nextSlide" :disabled="currentSlide === slides.length - 1" class="px-4 py-2 rounded bg-cyan-600 hover:bg-cyan-500 text-xs font-mono font-bold text-slate-950 disabled:opacity-30 disabled:cursor-not-allowed transition shadow-lg shadow-cyan-900/50">
+            NEXT <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+    </footer>
+
+</div>
+
+<script>
+    // Inisialisasi Latar Belakang tsParticles
+    tsParticles.load("tsparticles", {
+        background: { color: { value: "#0F172A" } },
+        fpsLimit: 60,
+        particles: {
+            color: { value: "#06B6D4" },
+            links: {
+                color: "#10B981",
+                distance: 150,
+                enable: true,
+                opacity: 0.2,
+                width: 1
+            },
+            move: {
+                enable: true,
+                speed: 1,
+                direction: "none",
+                random: false,
+                straight: false,
+                outModes: { default: "bounce" },
+            },
+            number: { density: { enable: true, area: 800 }, value: 60 },
+            opacity: { value: 0.3 },
+            shape: { type: "circle" },
+            size: { value: { min: 1, max: 3 } }
+        },
+        detectRetina: true
+    });
+
+    const { createApp, ref, onMounted } = Vue;
+
+    createApp({
+        setup() {
+            const currentSlide = ref(0);
+            const showSpeakerNotes = ref(false);
+            const showPromptModal = ref(false);
+            const activeTier = ref('frontend');
+
+            const careerRoles = ref([
+                { id: 1, name: 'Frontend Eng.', title: 'Frontend Developer', desc: 'Membangun antarmuka web modern yang responsif dan interaktif.', focus: 'Client-Side (UI/UX)' },
+                { id: 2, name: 'Backend Eng.', title: 'Backend Developer', desc: 'Mengelola logika bisnis, keamanan server, dan integritas database.', focus: 'Server-Side Logic & DB' },
+                { id: 3, name: 'Mobile Dev.', title: 'Mobile Developer', desc: 'Menciptakan aplikasi Android & iOS.', focus: 'Cross-Platform Apps' },
+                { id: 4, name: 'DevOps / Cloud', title: 'Cloud Engineer', desc: 'Mengatur otomasi, server deployment, dan skala sistem.', focus: 'Infrastructure & CI/CD' }
+            ]);
+
+            const selectedRole = ref(careerRoles.value[0]);
+
+            const slides = ref([
+                {
+                    category: "Pendahuluan",
+                    title: "WELCOME TO THE MATRIX",
+                    subtitle: "Sisi Lain dari Layar Smartphone & Laptopmu",
+                    realRef: "Buku 'The Pragmatic Programmer' Bab 1: Menjadi Software Crafter.",
+                    speakerNotes: "Selamat datang, calon Software Engineer muda! Saat kalian memegang smartphone, membuka TikTok, Instagram, atau bermain game, kalian sedang berdiri di sisi 'konsumen'. Kalian melihat tampilan yang indah, tetapi pernahkah kalian berpikir: 'Bagaimana aplikasi ini tahu apa yang ingin saya lihat?' Di kelas X RPL ini, kalian tidak lagi sekadar menjadi pengguna. Kalian diajak masuk ke 'sisi dalam'—ke dalam Matrix. Perjalanan ini membutuhkan rasa ingin tahu, daya tahan saat menemui error, dan pola pikir problem solver!",
+                    discussion: "Aplikasi apa yang paling sering kalian gunakan hari ini, dan menurut kalian berapa baris kode yang berjalan di belakangnya?",
+                    aiPrompt: "A sleek modern dark cyberpunk classroom setup with glowing cyan and neon green code matrix stream in the background, high tech aesthetic, 8k resolution, cinematic lighting, photorealistic."
+                },
+                {
+                    category: "Intermezzo",
+                    title: "EVOLUSI SOFTWARE ENGINEERING",
+                    subtitle: "Dari Mesin Sandi hingga Era Artificial Intelligence",
+                    realRef: "Dokumenter IEEE Computer Society: 'The History of Computing'.",
+                    speakerNotes: "Sebelum kita mempelajari kode modern, mari kita lihat sejarah singkat bagaimana disiplin ilmu ini bermula. Perhatikan bagaimana bahasa yang dulunya sangat dekat dengan mesin, kini semakin dekat dengan bahasa manusia.",
+                    discussion: "Apa perbedaan paling mencolok antara cara programmer zaman dahulu bekerja dibandingkan dengan era modern saat ini?",
+                    aiPrompt: "Holographic timeline display showing evolution of computers from punch cards to glowing neural network brains, dark neon background."
+                },
+                {
+                    category: "Sistem Dasar",
+                    title: "THE ARCHITECTURE",
+                    subtitle: "Anatomi Perangkat Lunak & Ekosistem RPL",
+                    realRef: "Buku 'Software Architecture Patterns' oleh Mark Richards (O'Reilly).",
+                    speakerNotes: "Perangkat lunak yang hebat tidak dibangun secara kebetulan; ia dirancang dengan arsitektur yang kokoh. Bayangkan sebuah restoran mewah: Frontend adalah ruang makan dan menu yang cantik yang dilihat oleh pelanggan. Backend adalah dapur tempat koki mengolah bahan makanan dengan resep (logika bisnis). Sedangkan Database adalah kulkas besar penyimpan seluruh stok bahan baku. Sebagai siswa RPL, kalian akan belajar menjadi 'koki' dan 'arsitek' sekaligus.",
+                    discussion: "Apa yang terjadi saat tombol 'Beli Sekarang' di e-commerce ditekan? (Validasi saldo, pengurangan stok di database, notifikasi kirim)",
+                    aiPrompt: "An exploded 3D isometric view of a mobile and web application architecture, showing frontend UI layers, backend server logic nodes, and database storage modules, glowing cyan line connections, clean modern tech diagram, photorealistic rendering."
+                },
+                {
+                    category: "Pola Pikir",
+                    title: "LOGIC & ALGORITHMS",
+                    subtitle: "Bahasa Komunikasi Manusia dan Mesin",
+                    realRef: "Konsep 'Computational Thinking' dari Jeannette Wing (Carnegie Mellon University).",
+                    speakerNotes: "Banyak orang berpikir coding adalah tentang menghafal sintaks bahasa pemrograman. Padahal, coding hanyalah 20% dari pekerjaan; 80% sisanya adalah logika dan penyelesaian masalah! Komputer itu sangat cerdas dalam mengeksekusi instruksi, tetapi sangat bodoh dalam memahami asumsi manusia. Oleh karena itu, kalian harus mengasah Computational Thinking—kemampuan memecah masalah besar menjadi bagian-bagian kecil yang logis.",
+                    discussion: "Latihan Mental (Unplugged Activity): Buat 'algoritma menyeduh kopi' atau 'membuat mi instan' secara sangat terperinci tanpa menyisakan celah asumsi.",
+                    aiPrompt: "A glowing flowchart transformation into clean Python and JavaScript code, abstract holographic lines, blue and violet lighting, digital intelligence concept, 8k resolution."
+                },
+                {
+                    category: "Manajemen Data",
+                    title: "THE DATA ENGINE",
+                    subtitle: "Mengelola Informasi di Era Big Data",
+                    realRef: "Dokumentasi Resmi MySQL & MongoDB Architecture Guide.",
+                    speakerNotes: "Di dunia modern, 'Data is the new oil'. Setiap kali kalian melakukan like, mengunggah foto, atau memesan makanan online, ada transaksi data yang disimpan di database. Tanpa database, aplikasi sekeren apa pun akan amnesia. Di RPL, kalian akan menguasai cara merancang database yang rapi, efisien, dan sanggup menampung ribuan transaksi tanpa mengalami kebocoran data.",
+                    discussion: "Mengapa kata sandi tidak boleh disimpan dalam bentuk plain text di database (Hashing & Encryption)?",
+                    aiPrompt: "Futuristic 3D data center with glowing blue and green relational database nodes, network cables of light, dark background, ultradetailed server racks, hyper-realistic."
+                },
+                {
+                    category: "Paradigma & Desain",
+                    title: "OOP & UI/UX DESIGN",
+                    subtitle: "Membangun Aplikasi yang Manusiawi",
+                    realRef: "Buku 'Don't Make Me Think' oleh Steve Krug (Konsep UX).",
+                    speakerNotes: "Kodingan yang canggih tidak ada gunanya jika pengguna bingung cara memakainya. OOP membantu kita memodelkan dunia nyata ke dalam kode—misalnya objek 'Pengguna' atau 'Produk'. Sedangkan UI/UX memastikan bahwa hasil akhir dari kode tersebut dapat dirasakan dengan nyaman oleh manusia. Kita belajar menjadi programmer yang berempati pada pengguna!",
+                    discussion: "Sebutkan 1 aplikasi yang menurut kalian paling nyaman digunakan (UX bagus) dan 1 aplikasi yang paling membingungkan, lalu jelaskan alasannya.",
+                    aiPrompt: "A designer and developer collaborating over a glowing interactive UI/UX wireframe blueprint on a futuristic transparent glass touchscreen, vibrant purple and cyan ambient lighting, professional tech studio."
+                },
+                {
+                    category: "Ekosistem Global",
+                    title: "FULLSTACK & MOBILE ERA",
+                    subtitle: "Dari Kode Lokal ke Produk Global",
+                    realRef: "Platform MDN Web Docs & Dokumentasi React Native (Meta).",
+                    speakerNotes: "Di era sekarang, batas antara web dan mobile makin tipis. Kalian akan belajar Version Control dengan Git agar bisa bekerja dalam tim tanpa saling menimpa kode. Kalian juga akan belajar mempublikasikan karya kalian ke Cloud, sehingga aplikasi buatan kalian dari ruang kelas ini bisa diakses oleh orang di seluruh dunia!",
+                    discussion: "Pentingnya Portofolio GitHub: Bagaimana akun GitHub menjadi 'resume' terbaik seorang software engineer dibanding sekadar ijazah formal?",
+                    aiPrompt: "A global network earth sphere overlaid with mobile app wireframes and responsive web templates, connecting devices worldwide, glowing emerald and gold accents, dark tech theme, high definition."
+                },
+                {
+                    category: "Karakter & Etika",
+                    title: "THE DEVELOPER MINDSET",
+                    subtitle: "Resilience, Continuous Learning & Ethics",
+                    realRef: "Kode Etik ACM (Association for Computing Machinery) & IEEE.",
+                    speakerNotes: "Seorang programmer handal bukanlah orang yang kodenya tidak pernah error, melainkan orang yang pantang menyerah saat menemukan error! Jangan takut dengan pesan merah di terminal kalian. Pesan error itu adalah petunjuk. Tanamkan etika yang kuat: gunakan ilmu yang kalian dapatkan untuk membangun dan memberi solusi positif bagi masyarakat.",
+                    discussion: "Q&A & Refleksi Kelas: Komitmen bersama kelas X RPL untuk saling mendukung dalam komunitas pembelajar.",
+                    aiPrompt: "A young student developer looking at a clean multi-monitor coding setup displaying successful green test builds, holding a cup of coffee, background filled with subtle code overlays and inspiring technology quotes, warm neon ambient light."
+                },
+                {
+                    category: "Perencanaan Karir",
+                    title: "ROADMAP & IT CAREER",
+                    subtitle: "Kurasi Kompetensi 3 Tahun RPL",
+                    realRef: "Roadmap.sh - Developer Roadmaps Standar Industri.",
+                    speakerNotes: "Gunakan panduan dan interaksi di layar untuk melihat target pencapaian (*Target Output*) dari Kelas X hingga XII. Temukan peminatan yang paling memicu antusiasme belajar kalian mulai dari sekarang.",
+                    discussion: "Berdasarkan interaksi role di atas, bidang profesi mana yang paling menarik buatmu saat ini?",
+                    aiPrompt: "A futuristic tech roadmap visualization, glowing nodes representing web, mobile, data, and cloud architecture tracks, cyberpunk HUD style."
+                },
+                {
+                    category: "Langkah Selanjutnya",
+                    title: "RENCANA AKSI KELAS",
+                    subtitle: "Panduan Tindak Lanjut",
+                    realRef: "Panduan resmi Instalasi Git, Node.js & VS Code Setup.",
+                    speakerNotes: "Inilah langkah nyata pertama yang akan dilakukan oleh seluruh siswa. Pastikan perangkat dan *environment* dasar sudah ter-install dengan benar sebagai fondasi awal.",
+                    discussion: "Pembagian kelompok 'Coding Circle' - siapa rekan satu tim belajarmu minggu ini?",
+                    aiPrompt: "Checklist on digital glass interface, tech environment setup tools icon, futuristic workspace setup."
+                },
+                {
+                    category: "Evaluasi Kelas",
+                    title: "LEMBAR KERJA MURID (LKM)",
+                    subtitle: "Refleksi dan Tantangan Pertama Siswa",
+                    realRef: "Instrumen Penilaian Kompetensi Computational Thinking Dasar.",
+                    speakerNotes: "Fasilitator, mintalah siswa untuk mengisi LKM ini secara berkelompok atau individu sebagai bukti pemahaman awal terhadap pola pikir komputasional dan arsitektur dasar yang telah dibahas.",
+                    discussion: "Presentasikan secara acak algoritma unplugged dari salah satu perwakilan siswa.",
+                    aiPrompt: "A futuristic digital assessment form glowing on a tablet device held by a student in a cyberpunk classroom setting."
+                }
+            ]);
+
+            const nextSlide = () => { if (currentSlide.value < slides.value.length - 1) currentSlide.value++; };
+            const prevSlide = () => { if (currentSlide.value > 0) currentSlide.value--; };
+            const toggleSpeakerNotes = () => showSpeakerNotes.value = !showSpeakerNotes.value;
+            const togglePromptModal = () => showPromptModal.value = !showPromptModal.value;
+
+            // Navigasi dengan Keyboard
+            onMounted(() => {
+                window.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') nextSlide();
+                    else if (e.key === 'ArrowLeft') prevSlide();
+                });
+            });
+
+            return {
+                currentSlide, slides, nextSlide, prevSlide,
+                showSpeakerNotes, toggleSpeakerNotes,
+                showPromptModal, togglePromptModal,
+                activeTier, careerRoles, selectedRole
+            };
+        }
+    }).mount('#app');
+</script>
+
+<!-- SCRIPT ANTI PEMBAJAKAN -->
+<script>
+    // 1. Mencegah Klik Kanan (Context Menu)
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // 2. Mencegah Shortcut Keyboard DevTools & View Source
+    document.addEventListener('keydown', function(e) {
+        // Mencegah F12
+        if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault();
+        }
+        // Mencegah Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C (Inspect Element & Console)
+        if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) {
+            e.preventDefault();
+        }
+        // Mencegah Ctrl+U (View Page Source) dan Ctrl+S (Save Page)
+        if (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's')) {
+            e.preventDefault();
+        }
+    });
+</script>
+
+</body>
+</html>
